@@ -1,4 +1,4 @@
-package dev.sorokin.eventmanager;
+package dev.tikhonov.eventmanager;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

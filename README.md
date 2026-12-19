@@ -10,7 +10,7 @@
 
 - `event-manager/` — стартовый модуль сервиса на Spring Boot.
 - `infra/` — compose-файлы для локального подъема PostgreSQL, Kafka и Redis.
-- `docs/openapi/event-manager-openapi.yaml` — контракт API сервиса `event-manager`.
+- `event-manager/src/main/resources/static/openapi/event-manager-openapi.yaml` — контракт API сервиса `event-manager`. Swagger UI читает его по `/openapi/event-manager-openapi.yaml`.
 - `docs/openapi/event-notificator-openapi.yaml` — контракт API сервиса `event-notificator`.
 
 ## Стек проекта

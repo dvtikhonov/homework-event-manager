@@ -6,9 +6,9 @@ spring:
     name: event-manager
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/event_manager
+    url: jdbc:postgresql://localhost:5432/postgres
     username: postgres
-    password: postgres
+    password: 12345678
 
   jpa:
     hibernate:
@@ -27,4 +27,5 @@ logging:
 
 springdoc:
   swagger-ui:
-    path: /swagger-ui/index.html
+    path: /swagger-ui.html
+    url: /openapi/event-manager-openapi.yaml
