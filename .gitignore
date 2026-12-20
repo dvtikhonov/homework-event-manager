@@ -34,11 +34,20 @@ out/
 ### VS Code ###
 .vscode/
 
+### Local secrets ###
+.env
+.env.local
+
 ### macOS ###
 .DS_Store
 
 ### Private Course Docs ###
 docs/*
+!docs/general-guide.md
+!docs/dev-iterations/
+!docs/dev-iterations/**
+!docs/hints/
+!docs/hints/**
 !docs/openapi/
 !docs/openapi/**
 diagrams/
