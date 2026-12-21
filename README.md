@@ -11,6 +11,7 @@
 - [Общий маршрут](docs/general-guide.md)
 - [Итерация 1: фундамент и локации](docs/dev-iterations/iteration-1.md)
 - [Подсказки к итерации 1](docs/hints/iteration-1.md)
+- [Тесты и примеры запуска](docs/testing.md)
 - [OpenAPI event-manager](docs/openapi/event-manager-openapi.yaml)
 - [OpenAPI event-notificator](docs/openapi/event-notificator-openapi.yaml)
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
@@ -25,6 +26,7 @@
 - [`docs/general-guide.md`](docs/general-guide.md) — общий маршрут по проекту.
 - [`docs/dev-iterations/iteration-1.md`](docs/dev-iterations/iteration-1.md) — постановка итерации 1.
 - [`docs/hints/iteration-1.md`](docs/hints/iteration-1.md) — подсказки к итерации 1.
+- [`docs/testing.md`](docs/testing.md) — существующие unit- и интеграционные тесты и примеры запуска.
 
 ## Стек проекта
 
@@ -69,3 +71,27 @@ mvn -pl event-manager spring-boot:run
 ```bash
 mvn -pl event-manager test
 ```
+
+Интеграционные тесты поднимают отдельную PostgreSQL через Testcontainers,
+поэтому для полного прогона нужен Docker. Unit-тесты запускаются без Docker.
+
+Только unit-тесты:
+
+```bash
+mvn -pl event-manager test -Dtest=dev.tikhonov.eventmanager.unit.**
+```
+
+Один класс интеграционных тестов:
+
+```bash
+mvn -pl event-manager test -Dtest=LocationControllerIntegrationTest
+```
+
+В PowerShell значение `-Dtest=...` лучше брать в кавычки:
+
+```powershell
+mvn -pl event-manager test "-Dtest=LocationControllerIntegrationTest"
+```
+
+Полный каталог тестов, контур глобального обработчика исключений
+и остальные примеры запуска собраны в [`docs/testing.md`](docs/testing.md).

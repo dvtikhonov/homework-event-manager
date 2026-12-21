@@ -1,20 +1,26 @@
 package dev.tikhonov.eventmanager;
 
+import dev.tikhonov.eventmanager.location.LocationJpaRepository;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Проверяет, что Spring-контекст приложения поднимается без ошибок.
+ * Проверяет, что Spring-контекст приложения поднимается без ошибок
+ * на отдельной тестовой базе и применяет миграции Liquibase.
  */
-@SpringBootTest
-class EventManagerApplicationTests {
+class EventManagerApplicationTests extends AbstractTest {
+
+    @Autowired
+    private LocationJpaRepository locationJpaRepository;
 
     /**
-     * Загружает контекст Spring Boot.
-     * Тест считается успешным, если контекст стартовал без исключений.
+     * Загружает контекст Spring Boot и проверяет доступность таблицы локаций.
      */
     @Test
     void contextLoads() {
+        assertTrue(POSTGRES_CONTAINER.isRunning());
+        locationJpaRepository.count();
     }
-
 }

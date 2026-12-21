@@ -38,6 +38,7 @@ flowchart LR
 - [docs/general-guide.md](general-guide.md) — этот маршрут. Он нужен, чтобы увидеть логику всего проекта и понять, в каком порядке двигаться.
 - [docs/dev-iterations/iteration-1.md](dev-iterations/iteration-1.md) ... `iteration-5.md` — постановки. Они отвечают на вопрос «что нужно сделать в этой итерации и как понять, что она готова».
 - [docs/hints/iteration-1.md](hints/iteration-1.md) ... `iteration-5.md` — подсказки. Они нужны в тот момент, когда вы уже начали реализацию и уперлись в конкретную техническую точку.
+- [docs/testing.md](testing.md) — существующие тесты `event-manager` и примеры их запуска.
 - [docs/openapi/event-manager-openapi.yaml](openapi/event-manager-openapi.yaml)
 - [docs/openapi/event-notificator-openapi.yaml](openapi/event-notificator-openapi.yaml)
 
@@ -123,6 +124,10 @@ mvn -pl event-manager clean verify
 mvn -pl event-manager spring-boot:run
 ```
 
+`mvn -pl event-manager clean verify` собирает модуль и прогоняет тесты.
+Интеграционные тесты поднимают отдельную PostgreSQL через Testcontainers,
+поэтому для них нужен Docker. Каталог тестов и примеры запуска описаны в [docs/testing.md](testing.md).
+
 Когда дойдете до четвертой итерации, к PostgreSQL добавится Kafka:
 
 ```bash
@@ -152,7 +157,7 @@ docker compose --env-file .env \
 
 1. Требования постановки закрыты полностью, а не «примерно».
 2. Поведение сервиса совпадает с OpenAPI-контрактом.
-3. Позитивные и негативные сценарии проходят предсказуемо.
+3. Позитивные и негативные сценарии проходят предсказуемо, в том числе в автотестах из [docs/testing.md](testing.md).
 4. Новая функциональность не ломает сквозные правила проекта: ошибки, security, Liquibase и слои.
 
 Endpoint, который возвращает `200`, но при этом нарушает контракт DTO или формат ошибок, не считается готовым. Задача не в том, чтобы получить какой-нибудь ответ от сервера. Задача в том, чтобы собрать систему с предсказуемым внешним поведением.

@@ -240,6 +240,28 @@ public class GlobalExceptionHandler {
    - изменения через API должны отражаться в таблицах;
    - после перезапуска схема не должна пересоздаваться случайным образом.
 
+8. Запустите автотесты модуля. Для интеграционных тестов нужен Docker:
+   они поднимают отдельную PostgreSQL `postgres_test` через Testcontainers
+   и не используют рабочую базу `event_manager`.
+
+```bash
+mvn -pl event-manager test
+```
+
+Только unit-тесты слоёв, без Docker:
+
+```bash
+mvn -pl event-manager test -Dtest=dev.tikhonov.eventmanager.unit.**
+```
+
+Контур глобального обработчика исключений REST API:
+
+```bash
+mvn -pl event-manager test -Dtest=GlobalExceptionHandlerTest,GlobalExceptionHandlerInternalErrorTest
+```
+
+Полный список классов и остальные примеры запуска собраны в [docs/testing.md](../testing.md).
+
 ## Что обычно ломается
 
 - DTO валидируется аннотациями, но в контроллере забыли `@Valid`.

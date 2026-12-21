@@ -1,12 +1,10 @@
 package dev.tikhonov.eventmanager.location;
 
+import dev.tikhonov.eventmanager.AbstractTest;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
-import org.springframework.test.web.servlet.MockMvc;
 
+import static org.hamcrest.Matchers.matchesPattern;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -17,18 +15,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * Проверяет, что отсутствие локации отдаётся как {@code 404}
  * через прикладное исключение, без зависимости от типа JPA.
  */
-@SpringBootTest
-@AutoConfigureMockMvc
-class LocationNotFoundTest {
+class LocationNotFoundTest extends AbstractTest {
 
     private static final String MISSING_LOCATION_ID = "999999";
+
+    private static final String DATE_TIME_PATTERN = "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}";
 
     private static final String UPDATE_BODY = """
             {"name":"Hall","address":"Street 1","capacity":10,"description":"x"}
             """;
-
-    @Autowired
-    private MockMvc mockMvc;
 
     /**
      * GET несуществующей локации должен вернуть {@code 404} и формат ошибки API.
@@ -39,7 +34,8 @@ class LocationNotFoundTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Сущность не найдена"))
                 .andExpect(jsonPath("$.detailedMessage")
-                        .value("Не найдена локация по id=" + MISSING_LOCATION_ID));
+                        .value("Не найдена локация по id=" + MISSING_LOCATION_ID))
+                .andExpect(jsonPath("$.dateTime").value(matchesPattern(DATE_TIME_PATTERN)));
     }
 
     /**
@@ -53,7 +49,8 @@ class LocationNotFoundTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Сущность не найдена"))
                 .andExpect(jsonPath("$.detailedMessage")
-                        .value("Не найдена локация по id=" + MISSING_LOCATION_ID));
+                        .value("Не найдена локация по id=" + MISSING_LOCATION_ID))
+                .andExpect(jsonPath("$.dateTime").value(matchesPattern(DATE_TIME_PATTERN)));
     }
 
     /**
@@ -65,6 +62,7 @@ class LocationNotFoundTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Сущность не найдена"))
                 .andExpect(jsonPath("$.detailedMessage")
-                        .value("Не найдена локация по id=" + MISSING_LOCATION_ID));
+                        .value("Не найдена локация по id=" + MISSING_LOCATION_ID))
+                .andExpect(jsonPath("$.dateTime").value(matchesPattern(DATE_TIME_PATTERN)));
     }
 }
