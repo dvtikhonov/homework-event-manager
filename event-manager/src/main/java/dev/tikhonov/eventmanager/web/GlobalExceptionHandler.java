@@ -107,6 +107,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     /**
      * Обрабатывает любое необработанное исключение, которое не является
      * штатной ошибкой Spring MVC.
+     * Внутренние детали пишутся в лог и в ответ клиенту не попадают:
+     * {@code detailedMessage} остаётся пустым.
      *
      * @param exception необработанное исключение
      * @return описание ошибки и статус {@code 500 Internal Server Error}
@@ -117,7 +119,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(errorResponse(INTERNAL_ERROR_MESSAGE, exception.getMessage()));
+                .body(errorResponse(INTERNAL_ERROR_MESSAGE, ""));
     }
 
     /**
@@ -182,8 +184,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             log.warn("Got request exception", exception);
         }
 
+        String responseDetailedMessage = statusCode.is5xxServerError()
+                ? ""
+                : detailedMessage(exception, body);
+
         return new ResponseEntity<>(
-                errorResponse(messageForStatus(statusCode), detailedMessage(exception, body)),
+                errorResponse(messageForStatus(statusCode), responseDetailedMessage),
                 frameworkResponse.getHeaders(),
                 frameworkResponse.getStatusCode()
         );
