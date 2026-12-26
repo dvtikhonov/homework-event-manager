@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 0002-create-locations
+      author: student
+      changes:
+        - createTable:
+            tableName: locations
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: address
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: capacity
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+        - sql:
+            sql: ALTER TABLE locations ADD CONSTRAINT chk_locations_capacity_min CHECK (capacity >= 5)
